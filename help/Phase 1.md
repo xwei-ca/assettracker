@@ -198,31 +198,31 @@ public interface AssetRepository extends JpaRepository<Asset, Long> {
 
 > [!TIP]
 > **How Derived Queries Work**
-
+> 
 > Spring Data parses the method name(for example, `List<Asset> findByStatus(AssetStatus status)`):
-
+> 
 > - `findBy` → the query type (also `readBy`, `getBy`, `queryBy` — all equivalent)
-
+> 
 > - `Status` → the property to filter on (must match an entity field exactly, case-sensitive)
-
+> 
 > - Returns `List<Asset>` → the result type
-
+> 
 > You can chain conditions too, e.g.:
-```
-List<Asset> findByStatusOrderByNameAsc(AssetStatus status);
-List<Asset> findByStatusAndType(AssetStatus status, String type);
-List<Asset> findByAssignedToIgnoreCase(String assignedTo);
-List<Asset> findBySerialNumber(String serialNumber);   // handy if you add the unique constraint
-Optional<Asset> findBySerialNumber(String serialNumber); // cleaner for single-result lookups
-```
+> ```
+> List<Asset> findByStatusOrderByNameAsc(AssetStatus status);
+> List<Asset> findByStatusAndType(AssetStatus status, String type);
+> List<Asset> findByAssignedToIgnoreCase(String assignedTo);
+> List<Asset> findBySerialNumber(String serialNumber);   // handy if you add the unique constraint
+> Optional<Asset> findBySerialNumber(String serialNumber); // cleaner for single-result lookups
+> ```
 > A few useful conventions to know:
-
+> 
 > - `Optional<T>` return type for queries that should return at most one row — avoids `null` handling. You can check if an `Optional<T>` is empty or present using `.isEmpty()` (Java 11+) or `.isPresent()` (Java 8+), though functional methods like `.ifPresent()` are generally preferred over `if` statements.
-
+> 
 > - `IgnoreCase` suffix for case-insensitive matching
-
+> 
 > - `OrderBy...Asc/Desc` for sorting, e.g. `findByStatusOrderByNameAsc(AssetStatus status)`
-
+> 
 > - `@Query` when the derived name gets unwieldy or you need a join/custom SQL
 
 ---
@@ -366,10 +366,11 @@ curl -X DELETE http://localhost:8080/api/assets/1
 
 Open `http://localhost:8080/h2-console`, use JDBC URL `jdbc:h2:mem:assettracker`, username `sa`, empty password.
 
+---
 
-What You've Just Learned
+## What You've Just Learned
 
-By building this, you've now touched:
+By far, you've now touched:
 
 Concept | Where It Appeared
 ---|---
