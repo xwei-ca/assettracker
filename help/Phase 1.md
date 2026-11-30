@@ -120,16 +120,16 @@ The setting `spring.jpa.hibernate.ddl-auto=update` - which is fine for **develop
 
 > [!TIP]
 > **Optional Additions (Not Required)**
-
+> 
 > If you want a slightly more polished dev setup, consider:
-```
-# Nicer SQL logging format
-spring.jpa.properties.hibernate.use_sql_comments=true
-
-# Only show SQL from your own packages (less noise from Hibernate internals)
-logging.level.org.hibernate.SQL=debug
-logging.level.org.hibernate.type.descriptor.sql.BasicBinder=trace
-```
+> ```
+> # Nicer SQL logging format
+> spring.jpa.properties.hibernate.use_sql_comments=true
+> 
+> # Only show SQL from your own packages (less noise from Hibernate internals)
+> logging.level.org.hibernate.SQL=debug
+> logging.level.org.hibernate.type.descriptor.sql.BasicBinder=trace
+> ```
 > The second one is especially useful — it shows the **actual parameter values** bound to your queries, which helps when debugging.
 
 ---
