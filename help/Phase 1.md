@@ -114,14 +114,14 @@ spring.h2.console.path=/h2-console
 
 The setting `spring.jpa.hibernate.ddl-auto=update` - which is fine for **development**, but worth understanding the trade-off:
 
-- update lets Hibernate modify the schema automatically — convenient, but can cause surprises (e.g., it won't drop columns, and changes can be inconsistent across environments).
+- `update` lets Hibernate modify the schema automatically — convenient, but can cause surprises (e.g., it won't drop columns, and changes can be inconsistent across environments).
 
 - For **production**, you'd use `validate` (or `none`) and manage schema changes with a migration tool like **Flyway**.
 
 > [!TIP]
-**Optional Additions (Not Required)**
+> **Optional Additions (Not Required)**
 
-If you want a slightly more polished dev setup, consider:
+> If you want a slightly more polished dev setup, consider:
 ```
 # Nicer SQL logging format
 spring.jpa.properties.hibernate.use_sql_comments=true
@@ -130,7 +130,7 @@ spring.jpa.properties.hibernate.use_sql_comments=true
 logging.level.org.hibernate.SQL=debug
 logging.level.org.hibernate.type.descriptor.sql.BasicBinder=trace
 ```
-The second one is especially useful — it shows the **actual parameter values** bound to your queries, which helps when debugging.
+> The second one is especially useful — it shows the **actual parameter values** bound to your queries, which helps when debugging.
 
 ---
 
@@ -197,17 +197,17 @@ public interface AssetRepository extends JpaRepository<Asset, Long> {
 - `findByStatus(AssetStatus status)` - Spring Data derives the query from the method name: it becomes `SELECT * FROM assets WHERE status = ?`. No implementation, no SQL, no `@Query` needed. Also, since the `status` is enum so the method is **type-safe**: a typo in the status value becomes a compile error rather than an empty result at runtime. That's a strong argument for the enum approach.
 
 > [!TIP]
-**How Derived Queries Work**
+> **How Derived Queries Work**
 
-Spring Data parses the method name(for example, `List<Asset> findByStatus(AssetStatus status)`):
+> Spring Data parses the method name(for example, `List<Asset> findByStatus(AssetStatus status)`):
 
-- `findBy` → the query type (also `readBy`, `getBy`, `queryBy` — all equivalent)
+> - `findBy` → the query type (also `readBy`, `getBy`, `queryBy` — all equivalent)
 
-- `Status` → the property to filter on (must match an entity field exactly, case-sensitive)
+> - `Status` → the property to filter on (must match an entity field exactly, case-sensitive)
 
-- Returns `List<Asset>` → the result type
+> - Returns `List<Asset>` → the result type
 
-You can chain conditions too, e.g.:
+> You can chain conditions too, e.g.:
 ```
 List<Asset> findByStatusOrderByNameAsc(AssetStatus status);
 List<Asset> findByStatusAndType(AssetStatus status, String type);
@@ -215,20 +215,21 @@ List<Asset> findByAssignedToIgnoreCase(String assignedTo);
 List<Asset> findBySerialNumber(String serialNumber);   // handy if you add the unique constraint
 Optional<Asset> findBySerialNumber(String serialNumber); // cleaner for single-result lookups
 ```
-A few useful conventions to know:
+> A few useful conventions to know:
 
-- `Optional<T>` return type for queries that should return at most one row — avoids `null` handling. You can check if an `Optional<T>` is empty or present using `.isEmpty()` (Java 11+) or `.isPresent()` (Java 8+), though functional methods like `.ifPresent()` are generally preferred over `if` statements.
+> - `Optional<T>` return type for queries that should return at most one row — avoids `null` handling. You can check if an `Optional<T>` is empty or present using `.isEmpty()` (Java 11+) or `.isPresent()` (Java 8+), though functional methods like `.ifPresent()` are generally preferred over `if` statements.
 
-- `IgnoreCase` suffix for case-insensitive matching
+> - `IgnoreCase` suffix for case-insensitive matching
 
-- `OrderBy...Asc/Desc` for sorting, e.g. `findByStatusOrderByNameAsc(AssetStatus status)`
+> - `OrderBy...Asc/Desc` for sorting, e.g. `findByStatusOrderByNameAsc(AssetStatus status)`
 
-- `@Query` when the derived name gets unwieldy or you need a join/custom SQL
+> - `@Query` when the derived name gets unwieldy or you need a join/custom SQL
 
 ---
 
 ## Step 6: Create the Exception Handler
 Create a package `com.example.assettracker.exception`, add customer exceptions classes `RecordNotFoundException.java` and `DuplicateRecordException.java`, create a class `GlobalExceptionHandler.java` to handle the exceptions.
+
 Open `src/main/resources/application.properties` and add:
 ```
 # Error handling
@@ -364,6 +365,7 @@ curl -X DELETE http://localhost:8080/api/assets/1
 **Inspect the data in the H2 console:** 
 
 Open `http://localhost:8080/h2-console`, use JDBC URL `jdbc:h2:mem:assettracker`, username `sa`, empty password.
+
 
 What You've Just Learned
 
