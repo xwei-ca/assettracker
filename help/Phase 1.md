@@ -118,7 +118,7 @@ The setting `spring.jpa.hibernate.ddl-auto=update` - which is fine for **develop
 
 - For **production**, you'd use `validate` (or `none`) and manage schema changes with a migration tool like **Flyway**.
 
-[!TIP]
+> [!TIP]
 **Optional Additions (Not Required)**
 
 If you want a slightly more polished dev setup, consider:
@@ -196,7 +196,7 @@ public interface AssetRepository extends JpaRepository<Asset, Long> {
 
 - `findByStatus(AssetStatus status)` - Spring Data derives the query from the method name: it becomes `SELECT * FROM assets WHERE status = ?`. No implementation, no SQL, no `@Query` needed. Also, since the `status` is enum so the method is **type-safe**: a typo in the status value becomes a compile error rather than an empty result at runtime. That's a strong argument for the enum approach.
 
-[!TIP]
+> [!TIP]
 **How Derived Queries Work**
 
 Spring Data parses the method name(for example, `List<Asset> findByStatus(AssetStatus status)`):
