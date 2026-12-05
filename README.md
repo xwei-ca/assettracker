@@ -36,7 +36,10 @@ Plus:
 
 ---
 
-## Phase-by-Phase Build Plan
+## Phase-by-Phase Build 
+
+[The detailed step by step instructions can be found here:](https://github.com/xwei-ca/assettracker/tree/main/help) 
+
 ### Phase 1 — Backend foundation (Spring Boot + REST + JPA)
 **Goal:** a working REST API backed by a database.
 

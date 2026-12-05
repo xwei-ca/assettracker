@@ -266,7 +266,7 @@ It's the idiomatic Spring way to inject dependencies — clean, testable, and ex
 
 - **`update()` — the `map()`/`orElseThrow()` chain**: The current code works, but there's a subtle thing worth knowing: inside `.map()`, if `assetRepository.save()` itself throws (e.g., a constraint violation), it propagates correctly. And `.orElseThrow()` on the `Optional` is lazy — it only evaluates when empty.
 
-- **Consider `@Transactional` (for later)**: For a single save() call, you don't need it — Spring Data repositories are transactional per-operation. But once you have multi-step operations (e.g., the duplicate pre-check above, or a delete that touches multiple tables), you'd add `@Transactional` on the service method to ensure atomicity.
+- **Consider `@Transactional` (for later)**: For a single `save()` call, you don't need it — Spring Data repositories are transactional per-operation. But once you have multi-step operations (e.g., the duplicate pre-check above, or a delete that touches multiple tables), you'd add `@Transactional` on the service method to ensure atomicity.
 
 - **`findBy` methods — consider validating the input**: If a caller passes non-exists property value to call, you'll get an empty list — which is arguably correct. But if a property is set to an enum such as `Status`, an invalid value becomes a clean **400 Bad Request** automatically (Spring can't bind it), which is better API behavior. Another argument for the enum.
 
