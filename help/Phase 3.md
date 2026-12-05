@@ -19,6 +19,7 @@ Option | How | Trade-off
 ---|---|---
 **A1: Same app** | Put files in `src/main/resources/static/` | Simplest; no CORS; but requires relaxing the static-resource setting you disabled
 **A2: Separate dev server** | Serve from another port/tool | Realistic for modern dev; needs CORS config
+
 **Recommendation:** We can now choose **A1** for learning — it's one app, one port, no CORS headaches.
 
 > [!TIP]
@@ -26,7 +27,7 @@ Option | How | Trade-off
 >
 > Learn more from [MDN's Cross-Origin Resource Sharing documentation](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS).
 
-**Important**: In Phase 1 we this set in `application.properties`:
+**Important**: In Phase 1 we had this set in `application.properties`:
 ```
 spring.web.resources.add-mappings=false
 ```
@@ -289,9 +290,9 @@ Here are the key points:
 
 5. Open the browser's **DevTools → Network** tab and watch the requests:
 
-  - Click Refresh → see `GET /api/assets` with the JSON response
+   - Click Refresh → see `GET /api/assets` with the JSON response
 
-  - Submit the form → see `POST /api/assets` with the JSON request body and `201` response
+   - Submit the form → see `POST /api/assets` with the JSON request body and `201` response
 
 6. Try submitting an empty name → you should see the error message (the validation + `@Valid` in action)
 
