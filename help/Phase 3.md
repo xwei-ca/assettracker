@@ -312,7 +312,48 @@ Good test-friendly markup is a real-world practice.
 
 ---
 
+## What You'll Have Learned
+
+Concept | Evidence
+---|---
+**AJAX with** `fetch()` | GET/POST without page reload
+**JSON both directions** | `JSON.stringify` / `response.json()`
+**REST consumption** | Query params, content-type, status handling
+**DOM rendering** | Building table rows from data
+**XSS awareness** | escapeHtml on all injected values
+
+---
+
 ## Next: Phase 3, Track B (Optional) — Minimal GWT Familiarization
 Do this after Track A works. It's a minimal GWT app — to see how Java compiles to JavaScript and how GWT's RPC/AJAX works.
 
 This sample [GWT project can be found here:](https://github.com/xwei-ca/gwtassettracker)
+
+**Important: CORS**. Since the GWT dev server and Spring Boot run on different ports, we'll hit a cross-origin request. Two options:
+
+1. **Add CORS to Spring Boot** (simplest for learning): in `AssetController`, add `@CrossOrigin(origins = "*")` — or better, configure it properly in a `WebMvcConfigurer`.
+
+2. **Use a server-side proxy** in the GWT server module .
+
+For a quick experiment, option 1 is fine. In production, you'd configure allowed origins properly.
+
+Since we plan to run the sample GWT application on `http://localhost:9080`, we will add **Global CORS configuration** in the entry point `AssetTrackerApplication.java`:
+```
+	@Bean
+	public WebMvcConfigurer corsConfigurer() {
+		return new WebMvcConfigurer() {
+			@Override
+			public void addCorsMappings(CorsRegistry registry) {
+				// The following endpoints can be accessed from "http://localhost:9080" which runs a sample GWT app 
+				// Endpoint not added in the registry will be blocked due to the 
+				// Cross-Origin Resource Sharing (CORS) policy
+				// even if it returns a http code 200(OK), in this case the 403(Forbidden) will show up
+				registry.addMapping("/api/assets").allowedOrigins("http://localhost:9080");
+				registry.addMapping("/api/assets/{id}").allowedOrigins("http://localhost:9080");
+			}
+		};
+	}
+```
+
+> [!TIP]
+> More to discover at [Enabling Cross Origin Requests for a RESTful Web Service](https://spring.io/guides/gs/rest-service-cors).
