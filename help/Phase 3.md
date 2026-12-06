@@ -20,7 +20,9 @@ Option | How | Trade-off
 **A1: Same app** | Put files in `src/main/resources/static/` | Simplest; no CORS; but requires relaxing the static-resource setting you disabled
 **A2: Separate dev server** | Serve from another port/tool | Realistic for modern dev; needs CORS config
 
-**Recommendation:** We can now choose **A1** for learning — it's one app, one port, no CORS headaches.
+**Recommendation:** 
+
+We can now focus on **A1** for learning — it's one app, one port, no CORS headaches. I will, however, list the **Global CORS configuration** for **Phase 3, Track B (Optional) — Minimal GWT Familiarization** at the end of this instruction.  
 
 > [!TIP]
 > **Cross-Origin Resource Sharing (CORS)** is a browser security mechanism that uses HTTP headers to let a server say which external origins (protocol, domain, and port) are allowed to read its resources. By default, web browsers enforce the **Same-Origin Policy (SOP)**, which blocks scripts like `fetch` or `XMLHttpRequest` from reading responses from a different origin unless the target server explicitly grants permission.
@@ -339,20 +341,20 @@ For a quick experiment, option 1 is fine. In production, you'd configure allowed
 
 Since we plan to run the sample GWT application on `http://localhost:9080`, we will add **Global CORS configuration** in the entry point `AssetTrackerApplication.java`:
 ```
-	@Bean
-	public WebMvcConfigurer corsConfigurer() {
-		return new WebMvcConfigurer() {
-			@Override
-			public void addCorsMappings(CorsRegistry registry) {
-				// The following endpoints can be accessed from "http://localhost:9080" which runs a sample GWT app 
-				// Endpoint not added in the registry will be blocked due to the 
-				// Cross-Origin Resource Sharing (CORS) policy
-				// even if it returns a http code 200(OK), in this case the 403(Forbidden) will show up
-				registry.addMapping("/api/assets").allowedOrigins("http://localhost:9080");
-				registry.addMapping("/api/assets/{id}").allowedOrigins("http://localhost:9080");
-			}
-		};
-	}
+@Bean
+public WebMvcConfigurer corsConfigurer() {
+    return new WebMvcConfigurer() {
+        @Override
+        public void addCorsMappings(CorsRegistry registry) {
+            // The following endpoints can be accessed from "http://localhost:9080" which runs a sample GWT app 
+            // Endpoint not added in the registry will be blocked due to the 
+            // Cross-Origin Resource Sharing (CORS) policy
+            // even if it returns a http code 200(OK), in this case the 403(Forbidden) will show up
+            registry.addMapping("/api/assets").allowedOrigins("http://localhost:9080");
+            registry.addMapping("/api/assets/{id}").allowedOrigins("http://localhost:9080");
+        }
+    };
+}
 ```
 
 > [!TIP]
